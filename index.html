@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gyógypedagógiai alapfogalmak – online teszt</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --danger: #b91c1c;
+      --success: #166534;
+      --warning: #92400e;
+      --border: #dbe3ef;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #eef3fb 0%, #f8fafc 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      width: min(980px, 92vw);
+      margin: 24px auto 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px 0;
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+    }
+
+    h2 {
+      font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+    }
+
+    p {
+      margin: 0 0 10px 0;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .status {
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+
+    .status.info {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border-color: #bfdbfe;
+    }
+
+    .status.danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .status.success {
+      background: #f0fdf4;
+      color: var(--success);
+      border-color: #bbf7d0;
+    }
+
+    .question {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 16px;
+      background: #fcfdff;
+    }
+
+    .question h3 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    label.option {
+      display: block;
+      padding: 12px 14px;
+      border: 1px solid #cfd8e6;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: 0.18s ease;
+    }
+
+    label.option:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+
+    label.option input {
+      margin-right: 10px;
+      transform: translateY(1px);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+
+    .result-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .metric {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .metric .label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .metric .value {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .review-item.correct {
+      border-left: 6px solid #16a34a;
+      background: #f0fdf4;
+    }
+
+    .review-item.incorrect {
+      border-left: 6px solid #dc2626;
+      background: #fef2f2;
+    }
+
+    .review-label {
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .lock-panel {
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px dashed #94a3b8;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .pin-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    input[type="password"], input[type="text"] {
+      flex: 1 1 220px;
+      min-width: 180px;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .small {
+      font-size: 0.92rem;
+    }
+
+    .footer-note {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        width: min(100%, 96vw);
+        margin-top: 14px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .question {
+        padding: 14px;
+      }
+
+      .result-summary {
+        grid-template-columns: 1fr;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .pin-row {
+        flex-direction: column;
+      }
+
+      input[type="password"], input[type="text"] {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Gyógypedagógiai alapfogalmak – feleletválasztós teszt</h1>
+      <p class="muted">12. évfolyamos technikumi tanulók számára</p>
+      <div class="status info" id="liveStatus">
+        A teszt aktív. Figyelem: ha elhagyod az oldalt, másik lapra váltasz, a böngésző háttérbe kerül, vagy az oldal elveszíti a fókuszt, a teszt érvénytelen lesz.
+      </div>
+      <div id="invalidMessage" class="status danger hidden">Sajnálom, a teszted érvénytelen lett! :(</div>
+      <div id="lockedMessage" class="status success hidden">Lezárt teszt.</div>
+      <p class="small footer-note">Tanári feloldás esetén az állapot ugyanebben a böngészőben és ugyanazon az eszközön oldható fel.</p>
+    </div>
+
+    <div id="testArea" class="card">
+      <form id="quizForm"></form>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="submitBtn">Értékelés</button>
+      </div>
+    </div>
+
+    <div id="resultsArea" class="card hidden">
+      <h2>Eredmények</h2>
+      <div class="result-summary">
+        <div class="metric">
+          <span class="label">Helyes válaszok száma</span>
+          <span class="value" id="correctCount">0</span>
+        </div>
+        <div class="metric">
+          <span class="label">Százalékos eredmény</span>
+          <span class="value" id="percentage">0%</span>
+        </div>
+        <div class="metric">
+          <span class="label">Érdemjegy</span>
+          <span class="value" id="grade">1 (elégtelen)</span>
+        </div>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+
+    <div id="adminPanel" class="card hidden">
+      <h2>Tanári feloldás</h2>
+      <p class="muted">Érvénytelenített vagy lezárt állapotban csak a helyes PIN-kóddal nyitható meg újra a teszt.</p>
+      <div class="lock-panel">
+        <!-- A PIN-kódot itt lehet egyszerűen átírni: -->
+        <p class="small muted">A feloldás után a kitöltés újrakezdhető ugyanebben a böngészőben.</p>
+        <div class="pin-row">
+          <input type="password" id="pinInput" placeholder="Tanári PIN-kód" autocomplete="off" />
+          <button type="button" class="btn-secondary" id="unlockBtn">Feloldás</button>
+        </div>
+        <p id="pinFeedback" class="small" style="margin-top:10px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = '2023';
+
+    const STORAGE_KEY = 'gyogyped_teszt_allapot_v1';
+
+    const quizData = [
+      {
+        question: '1. Melyik állítás írja le legpontosabban a gyógypedagógia fogalmát?',
+        options: [
+          'Csak a fogyatékos gyermekek iskolai oktatásával foglalkozó nevelési terület.',
+          'Komplex tudomány, amely nevelést, oktatást, fejlesztést, terápiát és kutatást is magában foglal.',
+          'Egészségügyi szemléletű diagnosztikai rendszer, amely orvosi vizsgálatokra épül.',
+          'Olyan pedagógiai irányzat, amely kizárólag a felnőttkori rehabilitációval foglalkozik.'
+        ],
+        correct: 1
+      },
+      {
+        question: '2. Mit jelent az, hogy a gyógypedagógia interdiszciplináris?',
+        options: [
+          'Csak pedagógiai és pszichológiai ismereteket használ a gyakorlatban.',
+          'Több tudományterülethez kapcsolódik, és azokkal összefonódva működik.',
+          'A fogyatékosságokat orvosi nézőpontból közelíti meg.',
+          'A tantárgyi tartalmakat évfolyamonként külön rendszerbe sorolja.'
+        ],
+        correct: 1
+      },
+      {
+        question: '3. Melyik NEM tartozik a gyógypedagógia komplex jellegéhez?',
+        options: [
+          'Nyomon követés',
+          'Rehabilitáció',
+          'Fejlesztés',
+          'Versenyeztetés'
+        ],
+        correct: 3
+      },
+      {
+        question: '4. Kikkel foglalkozik a gyógypedagógus?',
+        options: [
+          'Azokkal a tanulókkal, akiknek kórházi zárójelentésük van.',
+          'A tanulási nehézséggel küzdő, ép fejlődésű diákokkal.',
+          'Olyan gyermekekkel és felnőttekkel, akik fejlődésében, tanulásában vagy életvitelében akadály merül fel.',
+          'Kizárólag az értelmi fogyatékos, bentlakásos intézményben élő személyekkel.'
+        ],
+        correct: 2
+      },
+      {
+        question: '5. Mi a gyógypedagógia egyik kiemelt célja?',
+        options: [
+          'A fogyatékos személyek társadalmi beilleszkedésének elősegítése.',
+          'A fogyatékossági kategóriák számának jogi csökkentése.',
+          'Az általános pedagógiai módszerek kiváltása speciális neveléssel.',
+          'A diagnózisok orvosi újradefiniálása minden tanév elején.'
+        ],
+        correct: 0
+      },
+      {
+        question: '6. Hogyan jelenik meg a „fogyatékosság” fogalma a tananyagban?',
+        options: [
+          'Rövid idejű állapot, amely kizárólag testi sérülésekre vonatkozik.',
+          'Csak jogi kategória, amelyet a pedagógia már nem használ.',
+          'A normális emberi léthez szükséges tevékenységek végrehajtásának akadályozottsága vagy képtelensége.',
+          'Olyan orvosi diagnózis, amely minden esetben betegséget jelent.'
+        ],
+        correct: 2
+      },
+      {
+        question: '7. Melyik állítás felel meg az ENSZ-egyezményben megjelenő szemléletnek a tananyag szerint?',
+        options: [
+          'A fogyatékosság kizárólag öröklött eltérés, amely nem változhat az élet során.',
+          'A fogyatékosság csak akkor létezik, ha valaki teljesen munkaképtelen.',
+          'A fogyatékosság nem betegség, hanem állapot, amelyben a környezeti és attitűdbeli akadályok is szerepet játszanak.',
+          'A fogyatékosság minden esetben kizárja az egészséges élet lehetőségét.'
+        ],
+        correct: 2
+      },
+      {
+        question: '8. Melyik felsorolás illeszkedik a fogyatékossági típusokhoz?',
+        options: [
+          'Látás-, hallás-, beszéd-, mozgás-, értelmi fogyatékosság, autizmus spektrumzavar, halmozott fogyatékosság.',
+          'Testi, lelki és családi eredetű fogyatékossági kategóriák, jogi alcsoportok nélkül.',
+          'Kizárólag genetikai, fertőzéses és baleseti eredetű állapotok.',
+          'Figyelemzavar, motiválatlanság, szociális állapot és hiányzás miatti súlyos lemaradás.'
+        ],
+        correct: 0
+      },
+      {
+        question: '9. Melyik tartozik az endogén, vagyis belső okok közé?',
+        options: [
+          'Tartós szociális depriváció',
+          'Öröklés, genetikai eredet',
+          'Súlyos érzelmi bántalmazás',
+          'Környezeti nehézfémterhelés'
+        ],
+        correct: 1
+      },
+      {
+        question: '10. Melyik példa tartozik az exogén, biológiai okok közé?',
+        options: [
+          'Szülők pszichiátriai betegségei és szenvedélybetegsége',
+          'Kromoszóma-rendellenesség',
+          'Szülés körüli oxigénhiány vagy agyvérzés',
+          'Örökletes anyagcsere-betegség'
+        ],
+        correct: 2
+      },
+      {
+        question: '11. Melyik időrendi csoporthoz kapcsolódik a születés előtti okok köre?',
+        options: [
+          'Perinatális',
+          'Posztnatális',
+          'Prenatális',
+          'Posztoperatív'
+        ],
+        correct: 2
+      },
+      {
+        question: '12. Melyik meghatározás felel meg leginkább az SNI fogalmának?',
+        options: [
+          'Az a tanuló, aki átmenetileg gyengébben teljesít, de nem igényel szakértői véleményt.',
+          'Az a különleges bánásmódot igénylő tanuló, akit szakértői vélemény alapján meghatározott fogyatékossági vagy pszichés fejlődési zavarral jellemeznek.',
+          'Az a tanuló, aki súlyos és tartós szociális hátrány miatt marad el az életkori szintjétől.',
+          'Az a diák, akinek nehézségeit a pedagógus tapasztalata alapján állapítja meg a nevelési tanácsadó.'
+        ],
+        correct: 1
+      },
+      {
+        question: '13. Melyik felsorolás tartalmaz SNI körbe sorolható területeket?',
+        options: [
+          'Diszlexia, diszgráfia, diszkalkulia, aktivitás és figyelemzavar is ide tartozhat.',
+          'Visszahúzódás, félénkség, lassú tempó és vizsgadrukk is minden esetben ide tartozik.',
+          'Hiányzás, motiválatlanság és családi átmeneti válság automatikusan ide sorolható.',
+          'Tanulmányi átlagromlás és alkalmazkodási zavar is ezt jelenti.'
+        ],
+        correct: 0
+      },
+      {
+        question: '14. Mire utal az SNI státusz, mire következtetünk belőle?',
+        options: [
+          'Afogyatékosság jogi megnevezésére, pedagógiai következmények nélkül.',
+          'Az állapotra és az ehhez kapcsolódó különleges gondozásra vagy pedagógiai többletszolgáltatásokra.',
+          'A tanuló szociális rászorultságára és anyagi támogatására.',
+          'Arra, hogy a tanuló automatikusan mentesül minden tantárgy alól.'
+        ],
+        correct: 1
+      },
+      {
+        question: '15. Melyik NEM szerepel az SNI státuszhoz járó jogosultságok között?',
+        options: [
+          'Személyi jellegű többletszolgáltatás',
+          'Tárgyi többletszolgáltatás',
+          'Pénzügyi jellegű többletszolgáltatás',
+          'Automatikus felsőoktatási felvételi többletpont'
+        ],
+        correct: 3
+      },
+      {
+        question: '16. Kihez kapcsolódik az SNI vizsgálata és diagnózisa?',
+        options: [
+          'Osztályfőnöki munkaközösség',
+          'Megyei vagy országos szakértői bizottság',
+          'Gyermekkórház, szakrendelő',
+          'Iskolai diákönkormányzat'
+        ],
+        correct: 1
+      },
+      {
+        question: '17. Melyik állítás igaz a BTMN-re?',
+        options: [
+          'A tanuló különleges bánásmódot igényel, de nem minősül sajátos nevelési igényűnek.',
+          'A tanuló minden esetben BNO-kóddal rendelkező diagnózist kap.',
+          'A BTMN kizárólag orvosi kezeléssel javítható, pedagógiai eszközökkel nem.',
+          'A BTMN esetében tantárgyi mentesség teljes körben kötelező.'
+        ],
+        correct: 0
+      },
+      {
+        question: '18. Melyik példa illik leginkább a tananyagban leírt beilleszkedési nehézséghez?',
+        options: [
+          'A tanuló olvasása lassú, de biztos, és nincs társas, szociális nehézsége.',
+          'A tanuló nehezen fogadja el az óvodai vagy iskolai szabályokat és problémás számára a közösséghez alkalmazkodás.',
+          'A tanulónál BNO-kóddal igazolt diszkalkuliát állapítottak meg.',
+          'A tanuló testi mozgáskorlátozottság miatt igényel segítséget.'
+        ],
+        correct: 1
+      },
+      {
+        question: '19. Mi a lényegi különbség a BTMN és az SNI között a tananyag összefoglaló táblázata szerint?',
+        options: [
+          'A BTMN súlyosabb kategória, mint az SNI, ezért több jogot biztosít.',
+          'Az SNI általában súlyosabb zavarhoz vagy fogyatékossághoz kapcsolódik, és eltér a jogosultsági köre is.',
+          'A két kategória azonos, csak más intézmények használják a megnevezést.',
+          'A BTMN kizárólag felnőttkorban, az SNI csak óvodáskorban állapítható meg.'
+        ],
+        correct: 1
+      },
+      {
+        question: '20. Melyik állítás igaz a BTMN és az SNI differenciáldiagnózisára?',
+        options: [
+          'A két kategória közti határ mindig könnyen és objektíven meghúzható.',
+          'A valódi okok feltárása lényegtelen, mert a tünetek alapján minden eldönthető.',
+          'A különbségtétel a szakértőt is próbára teszi, mert a jelenségek gyakran hasonlóak.',
+          'A jogosultságok köre teljesen azonos, ezért a besorolásnak nincs jelentősége.'
+        ],
+        correct: 2
+      }
+    ];
+
+    const form = document.getElementById('quizForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const testArea = document.getElementById('testArea');
+    const resultsArea = document.getElementById('resultsArea');
+    const reviewList = document.getElementById('reviewList');
+    const correctCountEl = document.getElementById('correctCount');
+    const percentageEl = document.getElementById('percentage');
+    const gradeEl = document.getElementById('grade');
+    const invalidMessage = document.getElementById('invalidMessage');
+    const lockedMessage = document.getElementById('lockedMessage');
+    const liveStatus = document.getElementById('liveStatus');
+    const adminPanel = document.getElementById('adminPanel');
+    const pinInput = document.getElementById('pinInput');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const pinFeedback = document.getElementById('pinFeedback');
+
+    function getDefaultState() {
+      return {
+        status: 'active', // active | invalid | locked
+        evaluated: false,
+        result: null
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState(state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    let appState = loadState();
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function getLetter(index) {
+      return ['A', 'B', 'C', 'D'][index];
+    }
+
+    function renderQuiz() {
+      form.innerHTML = '';
+      quizData.forEach((item, qIndex) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'question';
+
+        const title = document.createElement('h3');
+        title.textContent = item.question;
+        wrapper.appendChild(title);
+
+        const options = document.createElement('div');
+        options.className = 'options';
+
+        item.options.forEach((opt, oIndex) => {
+          const id = `q${qIndex}_o${oIndex}`;
+          const label = document.createElement('label');
+          label.className = 'option';
+          label.setAttribute('for', id);
+
+          label.innerHTML = `
+            <input type="radio" name="q${qIndex}" id="${id}" value="${oIndex}">
+            <strong>${getLetter(oIndex)}.</strong> ${escapeHtml(opt)}
+          `;
+          options.appendChild(label);
+        });
+
+        wrapper.appendChild(options);
+        form.appendChild(wrapper);
+      });
+    }
+
+    function getSelectedAnswers() {
+      return quizData.map((_, qIndex) => {
+        const checked = form.querySelector(`input[name="q${qIndex}"]:checked`);
+        return checked ? Number(checked.value) : null;
+      });
+    }
+
+    function gradeFromPercentage(percent) {
+      if (percent <= 39) return '1 (elégtelen)';
+      if (percent <= 49) return '2 (elégséges)';
+      if (percent <= 59) return '3 (közepes)';
+      if (percent <= 79) return '4 (jó)';
+      return '5 (jeles)';
+    }
+
+    function evaluateQuiz() {
+      if (appState.status !== 'active') return;
+
+      const answers = getSelectedAnswers();
+      let correct = 0;
+
+      const review = quizData.map((q, i) => {
+        const selected = answers[i];
+        const isCorrect = selected === q.correct;
+        if (isCorrect) correct++;
+        return {
+          question: q.question,
+          selectedIndex: selected,
+          selectedText: selected === null ? 'Nincs válasz megadva.' : q.options[selected],
+          correctIndex: q.correct,
+          correctText: q.options[q.correct],
+          isCorrect
+        };
+      });
+
+      const percent = Math.round((correct / quizData.length) * 100);
+      const result = {
+        correct,
+        total: quizData.length,
+        percent,
+        grade: gradeFromPercentage(percent),
+        review
+      };
+
+      appState.status = 'locked';
+      appState.evaluated = true;
+      appState.result = result;
+      saveState(appState);
+
+      applyState();
+    }
+
+    function renderResults(result) {
+      correctCountEl.textContent = `${result.correct} / ${result.total}`;
+      percentageEl.textContent = `${result.percent}%`;
+      gradeEl.textContent = result.grade;
+
+      reviewList.innerHTML = result.review.map((item, index) => `
+        <div class="review-item ${item.isCorrect ? 'correct' : 'incorrect'}">
+          <h3>${escapeHtml(item.question)}</h3>
+          <p><span class="review-label">Saját válasz:</span> ${escapeHtml(item.selectedText)}</p>
+          <p><span class="review-label">Helyes válasz:</span> ${escapeHtml(item.correctText)}</p>
+          <p><span class="review-label">Eredmény:</span> ${item.isCorrect ? 'Helyes' : 'Helytelen'}</p>
+        </div>
+      `).join('');
+    }
+
+    function disableQuizInputs() {
+      const allInputs = form.querySelectorAll('input');
+      allInputs.forEach(input => input.disabled = true);
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.6';
+      submitBtn.style.cursor = 'not-allowed';
+    }
+
+    function enableQuizInputs() {
+      const allInputs = form.querySelectorAll('input');
+      allInputs.forEach(input => input.disabled = false);
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = '1';
+      submitBtn.style.cursor = 'pointer';
+    }
+
+    function clearSelections() {
+      form.reset();
+    }
+
+    function invalidateTest() {
+      if (appState.status !== 'active') return;
+      appState.status = 'invalid';
+      appState.evaluated = false;
+      appState.result = null;
+      saveState(appState);
+      applyState();
+    }
+
+    function applyState() {
+      const state = appState;
+
+      invalidMessage.classList.add('hidden');
+      lockedMessage.classList.add('hidden');
+      resultsArea.classList.add('hidden');
+      adminPanel.classList.add('hidden');
+      liveStatus.classList.add('hidden');
+
+      if (state.status === 'active') {
+        testArea.classList.remove('hidden');
+        liveStatus.classList.remove('hidden');
+        enableQuizInputs();
+      }
+
+      if (state.status === 'invalid') {
+        testArea.classList.add('hidden');
+        resultsArea.classList.add('hidden');
+        invalidMessage.classList.remove('hidden');
+        adminPanel.classList.remove('hidden');
+      }
+
+      if (state.status === 'locked') {
+        testArea.classList.add('hidden');
+        lockedMessage.classList.remove('hidden');
+        adminPanel.classList.remove('hidden');
+        if (state.result) {
+          renderResults(state.result);
+          resultsArea.classList.remove('hidden');
+        }
+      }
+
+      if (state.status !== 'active') {
+        disableQuizInputs();
+      }
+    }
+
+    function unlockTest() {
+      const pin = pinInput.value.trim();
+      if (pin !== ADMIN_PIN) {
+        pinFeedback.textContent = 'Hibás PIN-kód.';
+        pinFeedback.style.color = '#b91c1c';
+        return;
+      }
+
+      appState = getDefaultState();
+      saveState(appState);
+      clearSelections();
+      pinInput.value = '';
+      pinFeedback.textContent = 'Sikeres feloldás.';
+      pinFeedback.style.color = '#166534';
+      applyState();
+    }
+
+    renderQuiz();
+    applyState();
+
+    submitBtn.addEventListener('click', evaluateQuiz);
+    unlockBtn.addEventListener('click', unlockTest);
+
+    pinInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        unlockTest();
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) invalidateTest();
+    });
+
+    window.addEventListener('blur', () => {
+      invalidateTest();
+    });
+
+    window.addEventListener('pagehide', () => {
+      invalidateTest();
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if (appState.status === 'active') {
+        appState.status = 'invalid';
+        appState.evaluated = false;
+        appState.result = null;
+        saveState(appState);
+      }
+    });
+  </script>
+</body>
+</html>
